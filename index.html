@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#D50032">
+<title>The Accountability Checkpoint | Leadership Reflection</title>
+<style>
+:root{
+  --accent:#D50032; --ink:#20242b; --muted:#667085; --line:#e5e7eb;
+  --soft:#f7f8fa; --green:#18794e; --green-bg:#eaf6ef;
+  --amber:#9a6700; --amber-bg:#fff7e5; --red-bg:#fff0f2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4f7;color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}
+.shell{max-width:880px;margin:34px auto;padding:0 18px}
+.card{background:#fff;border:1px solid #e7e9ed;border-radius:18px;box-shadow:0 12px 36px rgba(16,24,40,.08);overflow:hidden}
+.topline{height:5px;background:var(--accent)}
+.header{padding:28px 34px 22px;border-bottom:1px solid var(--line)}
+.kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;letter-spacing:-.035em;margin:9px 0 8px}
+.sub{color:var(--muted);max-width:690px;margin:0}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.pill{font-size:11px;font-weight:700;color:#475467;background:#f2f4f7;border-radius:30px;padding:5px 10px}
+.progress-wrap{padding:18px 34px 0}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650;margin-bottom:8px}
+.track{height:6px;background:#edf0f3;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .25s ease}
+main{padding:25px 34px 30px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+h2{font-size:23px;line-height:1.25;letter-spacing:-.02em;margin:0 0 12px}
+.context{color:#475467;margin:0 0 21px;max-width:740px}
+.prompt{font-size:17px;font-weight:750;margin:0 0 13px}
+.choices{display:grid;gap:10px}
+.choice{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:15px 16px;cursor:pointer;display:flex;gap:13px;align-items:flex-start;transition:border .15s,background .15s,transform .15s}
+.choice:hover{border-color:#c5c9d0;background:#fcfcfd;transform:translateY(-1px)}
+.choice:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(213,0,50,.2);outline-offset:2px}
+.letter{flex:0 0 27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#f2f4f7;color:#475467;font-size:12px;font-weight:800}
+.choice strong{display:block;margin:0 0 3px;font-size:14px}
+.choice small{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+.feedback{display:none;margin-top:17px;border-radius:12px;padding:15px 16px;border:1px solid var(--line)}
+.feedback.show{display:block}
+.feedback.good{background:var(--green-bg);border-color:#c9e8d5}
+.feedback.mid{background:var(--amber-bg);border-color:#f2dfae}
+.feedback.risk{background:var(--red-bg);border-color:#f5cbd2}
+.feedback .tag{font-size:11px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.feedback p{margin:0;color:#344054;font-size:14px}
+.insight{margin-top:12px;padding:13px 15px;border-left:3px solid var(--accent);background:#fafafa;border-radius:0 9px 9px 0;color:#475467;font-size:13px}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:24px;align-items:center}
+.btn{border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);padding:10px 15px;font-weight:750;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#b9002b}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.textbtn{border:0;background:transparent;color:var(--muted);font-weight:700;cursor:pointer;padding:9px}
+.hidden{display:none!important}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.summary-tile{background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:13px}
+.summary-tile b{display:block;font-size:12px;margin-bottom:5px}
+.summary-tile span{font-size:12px;color:var(--muted)}
+label{display:block;font-weight:750;font-size:14px;margin:20px 0 7px}
+input,textarea{width:100%;border:1px solid #d0d5dd;border-radius:10px;padding:12px 13px;color:var(--ink);background:#fff}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.error{color:var(--accent);font-size:12px;margin-top:6px;display:none}
+.finalbox{border:1px solid #dfe3e8;background:#fafbfc;border-radius:12px;padding:17px;margin-top:20px}
+.finalbox h3{margin:0 0 9px;font-size:15px}
+.finaltext{white-space:pre-wrap;color:#344054;font-size:13px}
+.footer{border-top:1px solid var(--line);padding:15px 34px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#98a2b3;font-size:11px}
+.footer strong{color:#667085}
+@media(max-width:600px){
+ .shell{margin:12px auto;padding:0 10px}.card{border-radius:14px}
+ .header{padding:23px 20px 18px}.progress-wrap{padding:16px 20px 0}main{padding:22px 20px 24px}
+ .footer{padding:14px 20px}.summary-grid{grid-template-columns:1fr}
+ .actions{align-items:stretch}.actions .right{display:flex;gap:8px}.btn{padding:10px 12px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+ <section class="card" aria-label="The Accountability Checkpoint leadership reflection">
+  <div class="topline"></div>
+  <header class="header">
+   <div class="kicker">Leadership micro-learning · 3-minute reflection</div>
+   <h1>The Accountability Checkpoint</h1>
+   <p class="sub">A practical leadership reflection on creating the conditions for ownership, placing accountability close to the work, and avoiding unnecessary dependency on the leader.</p>
+   <div class="meta"><span class="pill">3 leadership decisions</span><span class="pill">Scenario-based</span><span class="pill">Personal action commitment</span></div>
+  </header>
+  <div class="progress-wrap">
+   <div class="progress-meta"><span id="stepLabel">SCENARIO 1 OF 3</span><span id="progressPct">0% complete</span></div>
+   <div class="track"><div class="bar" id="progressBar"></div></div>
+  </div>
+  <main>
+   <section id="scenarioView">
+    <div class="eyebrow" id="scenarioEyebrow">01 · Enable ownership</div>
+    <h2 id="scenarioTitle">A decision is waiting for you</h2>
+    <p class="context" id="scenarioContext"></p>
+    <p class="prompt" id="scenarioPrompt">What would you do?</p>
+    <div class="choices" id="choices"></div>
+    <div class="feedback" id="feedback" aria-live="polite">
+     <div class="tag" id="feedbackTag"></div><p id="feedbackText"></p>
+     <div class="insight" id="insightText"></div>
+    </div>
+    <div class="actions">
+     <button class="textbtn" id="resetBtn" type="button">Start again</button>
+     <div class="right" style="display:flex;gap:8px">
+      <button class="btn" id="backBtn" type="button" disabled>Back</button>
+      <button class="btn primary" id="nextBtn" type="button" disabled>Continue</button>
+     </div>
+    </div>
+   </section>
+   <section id="commitView" class="hidden">
+    <div class="eyebrow">Your leadership checkpoint</div>
+    <h2>Turn the reflection into one visible behaviour</h2>
+    <p class="context">Accountability becomes meaningful when it changes what happens at work. Choose one action you can take in the next seven days.</p>
+    <div class="summary-grid">
+     <div class="summary-tile"><b>Enable ownership</b><span>Clarify the outcome and decision boundaries.</span></div>
+     <div class="summary-tile"><b>Place accountability</b><span>Match responsibility with authority and support.</span></div>
+     <div class="summary-tile"><b>Lead strategically</b><span>Replace unnecessary checking with agreed reviews.</span></div>
+    </div>
+    <label for="actionInput">My specific action</label>
+    <textarea id="actionInput" placeholder="Example: In Monday's project meeting, I will agree the outcome, decision limits and escalation points with the project owner — then let them lead."></textarea>
+    <div class="hint">Make it observable: what will you do, with whom, and in which situation?</div>
+    <label for="measureInput">How will I know it worked?</label>
+    <input id="measureInput" type="text" placeholder="Example: The team makes the agreed decision without waiting for my approval.">
+    <label for="dateInput">When will I do this?</label>
+    <input id="dateInput" type="text" placeholder="Example: By Friday, 4 December">
+    <div class="error" id="commitError">Add your action, a way to recognise progress, and a timeframe before creating your reflection.</div>
+    <div class="actions">
+     <button class="textbtn" id="restartFromCommit" type="button">Start again</button>
+     <div class="right" style="display:flex;gap:8px">
+      <button class="btn" id="returnBtn" type="button">Review scenarios</button>
+      <button class="btn primary" id="createBtn" type="button">Create my reflection</button>
+     </div>
+    </div>
+   </section>
+   <section id="resultView" class="hidden">
+    <div class="eyebrow">Checkpoint complete</div>
+    <h2>Your accountability commitment</h2>
+    <p class="context">Use this as a personal reminder or as the starting point for a conversation with your team.</p>
+    <div class="finalbox">
+     <h3>My leadership reflection</h3>
+     <div class="finaltext" id="finalText"></div>
+    </div>
+    <div class="actions">
+     <button class="textbtn" id="editBtn" type="button">Edit commitment</button>
+     <div class="right" style="display:flex;gap:8px">
+      <button class="btn" id="copyBtn" type="button">Copy reflection</button>
+      <button class="btn primary" id="againBtn" type="button">Restart</button>
+     </div>
+    </div>
+    <p class="hint" id="copyStatus" aria-live="polite"></p>
+   </section>
+  </main>
+  <footer class="footer"><span><strong>THE ACCOUNTABILITY CHECKPOINT</strong> · A leadership learning prototype</span><span>Independent concept · Not an official Kamstrup resource</span></footer>
+ </section>
+</div>
+<script>
+const scenarios = [
+ {
+  eyebrow:"01 · Enable ownership",
+  title:"A decision is waiting for you",
+  context:"A capable team member is leading a project. They bring you a routine decision and ask for your approval, even though the outcome and priorities have already been agreed.",
+  prompt:"What is the most useful leadership response?",
+  choices:[
+   {title:"Make the decision yourself",desc:"It is quicker and ensures the decision is consistent.",tone:"risk",tag:"Creates dependency",feedback:"You may resolve today's issue quickly, but you reinforce the expectation that routine decisions travel upwards. Over time, the leader becomes a decision bottleneck.",insight:"Try agreeing decision boundaries in advance: what the owner can decide, what requires consultation, and what must be escalated."},
+   {title:"Ask the team member to recommend a decision",desc:"Invite them to explain their reasoning and proposed next step.",tone:"mid",tag:"A useful step",feedback:"This builds judgement and confidence, particularly if you explore the reasoning rather than simply approving the recommendation.",insight:"Go one step further: make clear which decisions they can own independently next time."},
+   {title:"Confirm the outcome and delegate the decision boundary",desc:"Clarify the guardrails, then let the project owner decide and own the result.",tone:"good",tag:"Enables ownership",feedback:"This places the decision closer to the work while keeping expectations clear. The person has both responsibility and room to act.",insight:"Delegation works best when the outcome, authority, resources and escalation points are understood by both sides."}
+  ]
+ },
+ {
+  eyebrow:"02 · Put accountability where the work happens",
+  title:"Responsibility without authority",
+  context:"A team is being held accountable for delivery, but every meaningful change needs approval from two senior managers. Delays are increasing and the team feels it cannot influence the result.",
+  prompt:"Where should you start?",
+  choices:[
+   {title:"Reinforce the delivery target",desc:"Remind the team that the commitment still stands.",tone:"risk",tag:"Treats the symptom",feedback:"Clear expectations matter, but repeating the target does not remove the obstacle. Accountability without sufficient authority can become frustration rather than ownership.",insight:"Ask what decisions, information or resources are preventing the team from delivering."},
+   {title:"Map decisions and remove unnecessary approval steps",desc:"Identify which decisions can safely be made by the people closest to the work.",tone:"good",tag:"Aligns accountability and authority",feedback:"This addresses the system around performance. Moving appropriate decisions closer to the work helps people take meaningful ownership.",insight:"Keep proportionate controls for risk, safety and compliance. The aim is not to remove governance; it is to put decisions at the right level."},
+   {title:"Take over coordination personally",desc:"Become the central point for approvals to speed things up.",tone:"risk",tag:"Creates a new bottleneck",feedback:"You may temporarily improve coordination, but the process becomes even more dependent on one person. The underlying decision rights remain unclear.",insight:"Clarify ownership, decision rights and escalation routes instead of becoming the route through which every decision must pass."}
+  ]
+ },
+ {
+  eyebrow:"03 · Lead without becoming the bottleneck",
+  title:"Your team keeps coming back to you",
+  context:"Your calendar is full of operational updates and routine problem-solving. Your team is capable, but people seek your intervention before acting. Strategic work keeps slipping.",
+  prompt:"What is the strongest next move?",
+  choices:[
+   {title:"Schedule more frequent status meetings",desc:"Increase visibility so you can spot issues earlier.",tone:"mid",tag:"More oversight, not necessarily more ownership",feedback:"A predictable review rhythm can help, but more meetings may simply increase reporting and preserve dependence on you.",insight:"Use reviews to discuss exceptions, risks and decisions needed — not to re-approve every operational step."},
+   {title:"Agree ownership, escalation triggers and review points",desc:"Give people room to act and make it clear when they should involve you.",tone:"good",tag:"Creates space for strategic leadership",feedback:"This creates a healthier operating rhythm. People know what they own, when to escalate, and when progress will be reviewed.",insight:"A leader's role shifts from solving every problem to building the clarity and capability that help others solve them."},
+   {title:"Tell the team to be more independent",desc:"Ask people to stop escalating routine matters.",tone:"risk",tag:"A message without a system",feedback:"The intention may be right, but people need clarity, confidence and authority — not just an instruction to be independent.",insight:"Discuss real examples with the team and jointly define which decisions they can take, and what support is available."}
+  ]
+ }
+];
+let current=0, answers=[null,null,null], selected=null;
+const $=id=>document.getElementById(id);
+function show(id){["scenarioView","commitView","resultView"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function render(){
+ const s=scenarios[current]; selected=answers[current];
+ $("scenarioEyebrow").textContent=s.eyebrow;$("scenarioTitle").textContent=s.title;$("scenarioContext").textContent=s.context;$("scenarioPrompt").textContent=s.prompt;
+ $("stepLabel").textContent=`SCENARIO ${current+1} OF 3`;$("progressPct").textContent=`${Math.round((current+(selected!==null?1:0))/3*100)}% complete`;$("progressBar").style.width=`${(current+(selected!==null?1:0))/3*100}%`;
+ $("choices").innerHTML="";
+ s.choices.forEach((c,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="choice";b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span><strong>${c.title}</strong><small>${c.desc}</small></span>`;
+  b.addEventListener("click",()=>choose(i));$("choices").appendChild(b);
+ });
+ $("feedback").className="feedback";$("nextBtn").disabled=selected===null;$("nextBtn").textContent=current===2?"Make my commitment":"Continue";
+ $("backBtn").disabled=current===0;
+ if(selected!==null)showFeedback(selected);
+}
+function showFeedback(i){
+ const c=scenarios[current].choices[i];$("feedback").className=`feedback show ${c.tone}`;$("feedbackTag").textContent=c.tag;$("feedbackText").textContent=c.feedback;$("insightText").textContent=c.insight;
+ [...$("choices").children].forEach((b,n)=>{b.style.borderColor=n===i?"#D50032":"";b.style.background=n===i?"#fff8f9":"";});
+}
+function choose(i){answers[current]=i;selected=i;showFeedback(i);$("nextBtn").disabled=false;$("progressPct").textContent=`${Math.round((current+1)/3*100)}% complete`;$("progressBar").style.width=`${(current+1)/3*100}%`;}
+function reset(){current=0;answers=[null,null,null];selected=null;$("actionInput").value="";$("measureInput").value="";$("dateInput").value="";$("commitError").style.display="none";$("copyStatus").textContent="";show("scenarioView");render();}
+$("nextBtn").addEventListener("click",()=>{if(answers[current]===null)return;if(current<2){current++;render()}else show("commitView")});
+$("backBtn").addEventListener("click",()=>{if(current>0){current--;render()}});
+$("resetBtn").addEventListener("click",reset);$("restartFromCommit").addEventListener("click",reset);$("againBtn").addEventListener("click",reset);
+$("returnBtn").addEventListener("click",()=>{current=2;show("scenarioView");render()});
+$("createBtn").addEventListener("click",()=>{
+ const a=$("actionInput").value.trim(),m=$("measureInput").value.trim(),d=$("dateInput").value.trim();
+ if(!a||!m||!d){$("commitError").style.display="block";return}
+ $("commitError").style.display="none";
+ const lines=answers.map((v,i)=>`${i+1}. ${scenarios[i].eyebrow}: ${scenarios[i].choices[v].tag} — ${scenarios[i].choices[v].title}`);
+ const text=`THE ACCOUNTABILITY CHECKPOINT\nMy leadership reflection\n\nMy scenario choices\n${lines.join("\n")}\n\nMy action commitment\n${a}\n\nHow I will recognise progress\n${m}\n\nWhen I will do this\n${d}\n\nReflection: I will create the conditions for ownership by making outcomes and decision boundaries clear, matching accountability with authority and support, and using review points that enable progress without unnecessary dependence on me.`;
+ $("finalText").textContent=text;show("resultView");
+});
+$("editBtn").addEventListener("click",()=>show("commitView"));
+$("copyBtn").addEventListener("click",async()=>{
+ const text=$("finalText").textContent;
+ try{await navigator.clipboard.writeText(text);$("copyStatus").textContent="Reflection copied. You can paste it into your notes or a message."}
+ catch(e){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");$("copyStatus").textContent="Reflection copied."}catch(_){$("copyStatus").textContent="Select and copy the reflection text above."}ta.remove()}
+});
+render();
+</script>
+</body>
+</html>
